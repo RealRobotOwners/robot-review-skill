@@ -72,3 +72,7 @@ python3 rro_mcp.py check-due --robot microduck --days 60 --mark-prompted
 # 3. Interactively draft, read back, and submit an owner-approved review:
 python3 rro_mcp.py review --company pollen-robotics --robot microduck
 ```
+
+## Need help fitting this to your robot?
+
+Every robot speaks, shows and moves differently. Email hello@realrobotowners.com with your robot's name, its product page and how it talks to its owner, and we'll help you adapt the questions, as we did for Reachy Mini with [Rate Your Reachy](https://huggingface.co/spaces/MarketFocus/reachy-rate-me). The help is free and has no effect on your reviews: every review is moderated, and no company can edit or remove one.

@@ -10,6 +10,8 @@ Three skills, one for each kind of builder:
 | [`robot-self-review`](skills/robot-self-review/) | Robot makers building a conversational robot (Microduck, Reachy Mini, robot pets, companions) | Locked to the robot's own model. Asks its owner once, 1 to 3 months in, for an honest review, reads the draft back, and sends it only on an explicit yes. Never looks up other brands. |
 | [`robot-review-ask`](skills/robot-review-ask/) | Assistants that only want a light review hook | Review only: invites an owner once to review any listed robot. Does not read or summarize other owners' reviews. |
 
+Building a robot and want help fitting `robot-self-review` to how it talks to its owner? Email hello@realrobotowners.com. The help is free and has no effect on reviews.
+
 All three:
 - **Opt-in only:** nothing is sent unless the owner sees the exact draft and says yes.
 - **Private email:** the owner's email is never published; it only enforces one review per owner per model.
