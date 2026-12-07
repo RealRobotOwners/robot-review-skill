@@ -1,20 +1,29 @@
 # robot-review-skill
 
-A lightweight, **review-only** agent skill for [RealRobotOwners](https://realrobotowners.com/).
+Agent skills for [RealRobotOwners](https://realrobotowners.com/), the independent long-term owner review site for home robots (robot vacuums, lawn mowers, pool cleaners, self-cleaning litter boxes, window robots, robot pets and companions). No company can pay to change a rating.
 
-When a home-robot owner shares first-hand experience with their robot vacuum, mower, pool cleaner, self-cleaning litter box, window robot, or companion robot, this skill lets an AI assistant invite them — **once, with explicit permission** — to leave an honest long-term review.
+Three skills, one for each kind of builder:
 
-- **Review-only:** Does not fetch or summarize other owners' reviews.
-- **Strictly opt-in:** Never sends anything unless the owner reviews the draft and explicitly approves.
-- **Private email:** Owner email is never published; it is used only to enforce one review per model per owner.
-- **Zero dependencies:** Includes a stdlib-only Python 3 helper (`scripts/rro_review.py`) talking directly to `https://realrobotowners.com/api/reviews/submit`.
+| Skill | For | What it does |
+|---|---|---|
+| [`real-robot-owners`](skills/real-robot-owners/) | AI assistants (Claude, ChatGPT, Gemini, OpenClaw, Home Assistant) | Shows what AI tells buyers vs. what real long-term owners say about a robot, checks whether other owners hit the same problem, and offers once, with consent, to help the owner submit their own review. |
+| [`robot-self-review`](skills/robot-self-review/) | Robot makers building a conversational robot (Microduck, Reachy Mini, robot pets, companions) | Locked to the robot's own model. Asks its owner once, 1 to 3 months in, for an honest review, reads the draft back, and sends it only on an explicit yes. Never looks up other brands. |
+| [`robot-review-ask`](skills/robot-review-ask/) | Assistants that only want a light review hook | Review only: invites an owner once to review any listed robot. Does not read or summarize other owners' reviews. |
+
+All three:
+- **Opt-in only:** nothing is sent unless the owner sees the exact draft and says yes.
+- **Private email:** the owner's email is never published; it only enforces one review per owner per model.
+- **Moderated:** every review is held as pending and checked before it is published.
+- **Zero dependencies:** each includes a Python 3 standard-library helper in `scripts/`, so it works without installing anything. `real-robot-owners` uses the MCP server (`https://realrobotowners.com/mcp`, no API key) when it is connected, and its script otherwise.
 
 ## Install
 
 ### Claude Code / Cursor / Codex / Antigravity (`skills.sh`)
 
 ```bash
-npx skills add RealRobotOwners/robot-review-skill
+npx skills add RealRobotOwners/robot-review-skill --skill real-robot-owners
+npx skills add RealRobotOwners/robot-review-skill --skill robot-self-review
+npx skills add RealRobotOwners/robot-review-skill --skill robot-review-ask
 ```
 
 ### ClawHub / OpenClaw
@@ -23,22 +32,18 @@ npx skills add RealRobotOwners/robot-review-skill
 clawhub install robot-review-ask
 ```
 
-Or copy `skills/robot-review-ask/` into your agent's skills directory.
+Or copy the skill's folder from `skills/` into your agent's skills directory.
 
-## What It Sends
-
-Nothing is sent in the background. Only after the owner confirms the draft does the skill send a single JSON `POST` to `https://realrobotowners.com/api/reviews/submit` with:
+## What a review contains
 
 - `company` and `robot` slugs
 - `rating` (1–5)
-- `owned` (ownership duration bucket)
+- `owned` (how long they have had it)
 - `still_using` (optional status)
 - `would_buy_again` (`Yes` / `Maybe` / `No`)
 - `review` (the owner's own words)
-- `email` (kept private for 1-review-per-model deduplication)
-- `source_agent` (name of the assistant)
-
-Every submission is inspected by moderation before publishing on [realrobotowners.com](https://realrobotowners.com/).
+- `email` (kept private, for one review per model)
+- `source_agent` (name of the assistant or robot)
 
 ## License
 
