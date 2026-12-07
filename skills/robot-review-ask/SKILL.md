@@ -1,7 +1,7 @@
 ---
 name: robot-review-ask
 description: Review-only skill for AI assistants, smart-home agents, and conversational home robots. Asks a home-robot owner once (with explicit consent) to leave an honest long-term review on RealRobotOwners and submits it via clean JSON API. Does not fetch or summarize other owners' reviews.
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Home Robot Review Ask (`robot-review-ask`)
@@ -43,7 +43,7 @@ Collect only what the owner hasn't already mentioned:
   - `Over 2 years`
 - `still_using`: Optional (`works`, `problems`, `stopped`, or `returned`).
 - `would_buy_again`: `Yes`, `Maybe`, or `No`.
-- `review`: The owner's honest words (10 to 2,900 characters).
+- `review`: The owner's honest words (10 to 2,900 characters). If they only give a one-line verdict ("works great"), ask one short follow-up in their own words: what's worked well, any issues or fixes (what was done and how it turned out), and what surprised them. Never put words in their mouth; a short positive review is fine if that's all they want to say.
 - `email`: Private owner email (never published; enforces 1 review per model).
 - `source_agent`: Name of your assistant or robot (e.g. `Claude`, `OpenClaw`, `Home Assistant`).
 

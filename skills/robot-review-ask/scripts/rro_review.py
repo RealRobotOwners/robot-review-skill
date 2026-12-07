@@ -38,7 +38,7 @@ def _request_json(method: str, url: str, payload: dict | None = None) -> tuple[i
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     headers = {
         "Accept": "application/json",
-        "User-Agent": "robot-review-ask/1.0.0",
+        "User-Agent": "robot-review-ask/1.0.1",
     }
     if data is not None:
         headers["Content-Type"] = "application/json"
